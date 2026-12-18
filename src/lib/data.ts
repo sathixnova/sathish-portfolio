@@ -63,7 +63,7 @@ export interface ProjectItem {
 
 export const PROFILE: Profile = {
   name: "Sathishkumar S",
-  role: "Junior Software Engineer | Full-Stack & Android Development",
+  role: " Full-Stack & Android Development",
   heroIntro:
     "B.E. Computer Science and Design graduate (2025) with 2-month internship experience at Mocero Health Solutions (IIT Madras Research Park) and a released Android app. Hands-on with Vue 3, TypeScript, PrimeVue, ASP.NET Core Web API, ADO.NET, SQL Server, Kotlin, Jetpack Compose, and Firebase.",
   email: "sathishkumar.sathish.8608@gmail.com",
