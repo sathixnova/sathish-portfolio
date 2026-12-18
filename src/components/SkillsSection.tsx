@@ -17,26 +17,38 @@ const SYMBOL_MAP: Record<string, string> = {
   Java: "Jv",
   Python: "Py",
   "C#": "Cs",
+  Kotlin: "Kt",
+  JavaScript: "Js",
+  TypeScript: "Ts",
   HTML: "Ht",
   CSS: "Css",
-  JavaScript: "Js",
   "Vue.js": "Vu",
+  "Vue 3": "V3",
   PrimeVue: "Pv",
-  "ASP.NET Core": "As",
+  "Jetpack Compose": "Jc",
+  "Android Accessibility Service": "A11y",
+  "ASP.NET Core Web API": "As",
   "ADO.NET": "Ad",
   "Entity Framework Core": "Ef",
-  "REST API Development": "Api",
+  "REST APIs": "Api",
   MySQL: "My",
   "SQL Server": "Sq",
+  "Firebase Authentication": "Fa",
+  "Cloud Firestore": "Fs",
   Git: "Gt",
   GitHub: "Gh",
   Swagger: "Sw",
   Postman: "Pm",
-  "Visual Studio": "Vs",
+  "Android Studio": "And",
   "VS Code": "Vc",
   "IntelliJ IDEA": "Ij",
   PyCharm: "Pc",
   Eclipse: "Ec",
+  "API Integration": "Api",
+  "CRUD Operations": "Crud",
+  Debugging: "Dbg",
+  "Agile/Sprint Development": "Ag",
+  "AI-Assisted Development": "Ai",
 };
 
 function getSkillUsage(skill: string): string[] {
@@ -75,18 +87,25 @@ export default function SkillsSection() {
 
   const elements = useMemo<PeriodicSkill[]>(() => {
     let index = 1;
+    const seen = new Set<string>();
     return SKILL_GROUPS.flatMap((group) =>
-      group.skills.map((skill) => {
-        const number = String(index).padStart(2, "0");
-        index += 1;
-        return {
-          number,
-          symbol: SYMBOL_MAP[skill] ?? skill.slice(0, 2),
-          name: skill,
-          family: group.family,
-          usedIn: getSkillUsage(skill),
-        };
-      })
+      group.skills
+        .filter((skill) => {
+          if (seen.has(skill)) return false;
+          seen.add(skill);
+          return true;
+        })
+        .map((skill) => {
+          const number = String(index).padStart(2, "0");
+          index += 1;
+          return {
+            number,
+            symbol: SYMBOL_MAP[skill] ?? skill.slice(0, 2),
+            name: skill,
+            family: group.family,
+            usedIn: getSkillUsage(skill),
+          };
+        })
     );
   }, []);
 
@@ -95,7 +114,7 @@ export default function SkillsSection() {
   return (
     <section
       id="skills"
-      className="bg-[#f4f2ee] py-20 sm:py-28 px-4 sm:px-8 border-b border-neutral-200"
+      className="bg-[var(--bg)] py-20 sm:py-28 px-4 sm:px-8 border-b border-neutral-300/60"
     >
       <div className="max-w-6xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">

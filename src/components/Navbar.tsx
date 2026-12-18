@@ -97,13 +97,13 @@ export default function Navbar() {
         />
       </div>
 
-      <header className="fixed top-0 left-0 right-0 z-40 pt-2 px-3 sm:px-6 pointer-events-none flex flex-col items-center">
+      <header className="fixed top-0 left-0 right-0 z-40 w-full max-w-full pt-2.5 px-3 sm:px-6 pointer-events-none flex flex-col items-center box-border">
         <nav
           aria-label="Primary Navigation"
-          className={`pointer-events-auto w-full min-w-0 transition-all duration-300 ease-out flex items-center justify-between gap-2 sm:gap-3 box-border ${
+          className={`pointer-events-auto w-full min-w-0 mx-auto transition-all duration-300 ease-out flex items-center justify-between gap-2 sm:gap-4 box-border ${
             scrolled
-              ? "max-w-3xl rounded-full border border-neutral-200/90 bg-[#f4f2ee]/85 backdrop-blur-md px-3.5 sm:px-5 py-2 shadow-[0_8px_30px_rgba(0,0,0,0.05)] mt-1.5"
-              : "max-w-6xl rounded-full border border-transparent bg-transparent px-1 sm:px-2 py-2.5 mt-0"
+              ? "max-w-3xl rounded-full border border-neutral-200/90 bg-white/88 backdrop-blur-md px-4 sm:px-5 py-2 shadow-[0_8px_30px_rgba(0,0,0,0.06)] mt-1"
+              : "max-w-6xl rounded-full border border-transparent bg-transparent px-1 sm:px-2 py-2 mt-0"
           }`}
         >
           <a
@@ -118,7 +118,7 @@ export default function Navbar() {
           </a>
 
           {/* Desktop links */}
-          <ul className="hidden md:flex items-center gap-0.5 lg:gap-1 shrink-0">
+          <ul className="hidden md:flex items-center gap-1 lg:gap-1.5 shrink-0">
             {NAV.map((item) => {
               const id = item.href.replace("#", "");
               const isActive = activeId === id;
@@ -127,7 +127,7 @@ export default function Navbar() {
                   <a
                     href={item.href}
                     aria-current={isActive ? "page" : undefined}
-                    className={`relative px-2.5 lg:px-3 py-1.5 text-[13px] lg:text-sm rounded-full transition-colors duration-200 whitespace-nowrap ${
+                    className={`relative px-2.5 lg:px-3.5 py-1.5 text-[13px] lg:text-sm rounded-full transition-colors duration-200 whitespace-nowrap ${
                       isActive
                         ? "bg-[#0a0a0a] text-white font-medium"
                         : "text-neutral-600 hover:text-[#0a0a0a] hover:bg-neutral-100"
@@ -147,7 +147,7 @@ export default function Navbar() {
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-menu"
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="md:hidden shrink-0 inline-flex items-center gap-1.5 rounded-full border border-neutral-300 bg-white/90 px-3 py-1 font-mono text-[11px] text-[#0a0a0a] hover:border-[#0a0a0a] transition-colors cursor-pointer"
+            className="md:hidden shrink-0 inline-flex items-center gap-1.5 rounded-full border border-neutral-300 bg-white/95 px-3 py-1 font-mono text-[11px] text-[#0a0a0a] hover:border-[#0a0a0a] transition-colors cursor-pointer"
           >
             <span>{menuOpen ? "CLOSE" : "MENU"}</span>
             <span aria-hidden="true" className="text-[10px]">
@@ -160,7 +160,7 @@ export default function Navbar() {
         {menuOpen && (
           <div
             id="mobile-nav-menu"
-            className="pointer-events-auto md:hidden w-full max-w-[calc(100vw-1.5rem)] sm:max-w-sm mt-2 rounded-2xl border border-neutral-200 bg-white/95 backdrop-blur-md p-2 shadow-[0_12px_36px_rgba(0,0,0,0.08)]"
+            className="pointer-events-auto md:hidden w-full max-w-sm mt-2 rounded-2xl border border-neutral-200 bg-white/95 backdrop-blur-md p-2 shadow-[0_12px_36px_rgba(0,0,0,0.08)] box-border"
           >
             <ul className="flex flex-col gap-1">
               {NAV.map((item) => {

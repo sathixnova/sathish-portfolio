@@ -29,7 +29,7 @@ export default function ContactSection() {
   };
 
   return (
-    <footer id="contact" className="bg-[#f4f2ee] pt-20 sm:pt-28 pb-12 px-4 sm:px-8">
+    <footer id="contact" className="bg-[var(--bg)] pt-20 sm:pt-28 pb-12 px-4 sm:px-8">
       <div className="max-w-6xl mx-auto">
         <div className="font-mono text-xs uppercase tracking-[0.18em] text-neutral-500">
           05 // Contact
@@ -108,19 +108,19 @@ export default function ContactSection() {
               href={PROFILE.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="group rounded-2xl border border-neutral-200 bg-[#fafafa] p-5 flex items-center justify-between hover:border-[#0a0a0a] hover:bg-white transition-colors"
+              className="group rounded-2xl border border-[#111111] bg-[#111111] text-white p-5 flex items-center justify-between hover:bg-[#242424] transition-colors"
             >
               <div>
-                <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-neutral-400">
+                <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/75">
                   Code
                 </div>
-                <div className="mt-1 text-base font-medium text-[#0a0a0a]">
+                <div className="mt-1 text-base font-medium text-white">
                   GitHub
                 </div>
               </div>
               <span
                 aria-hidden="true"
-                className="font-mono text-sm text-neutral-500 group-hover:text-[#0a0a0a] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                className="font-mono text-sm text-white/90 group-hover:text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               >
                 ↗
               </span>
@@ -130,21 +130,42 @@ export default function ContactSection() {
               href={PROFILE.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="group rounded-2xl border border-neutral-200 bg-[#fafafa] p-5 flex items-center justify-between hover:border-[#0a0a0a] hover:bg-white transition-colors"
+              className="group rounded-2xl border border-[#0A66C2] bg-[#0A66C2] text-white p-5 flex items-center justify-between hover:bg-[#08529B] transition-colors"
             >
               <div>
-                <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-neutral-400">
+                <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/80">
                   Network
                 </div>
-                <div className="mt-1 text-base font-medium text-[#0a0a0a]">
+                <div className="mt-1 text-base font-medium text-white">
                   LinkedIn
                 </div>
               </div>
               <span
                 aria-hidden="true"
-                className="font-mono text-sm text-neutral-500 group-hover:text-[#0a0a0a] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                className="font-mono text-sm text-white/90 group-hover:text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               >
                 ↗
+              </span>
+            </a>
+
+            <a
+              href={PROFILE.resumePath}
+              download={PROFILE.resumeDownloadName}
+              className="sm:col-span-2 group rounded-2xl border border-[#6F4E37] bg-[#6F4E37] text-white p-5 flex items-center justify-between hover:bg-[#5B3F2B] transition-colors"
+            >
+              <div>
+                <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/80">
+                  Document
+                </div>
+                <div className="mt-1 text-base font-medium text-white">
+                  Download Resume
+                </div>
+              </div>
+              <span
+                aria-hidden="true"
+                className="font-mono text-sm text-white/90 group-hover:text-white transition-transform group-hover:translate-y-0.5"
+              >
+                ↓
               </span>
             </a>
           </div>

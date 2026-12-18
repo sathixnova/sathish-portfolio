@@ -12,7 +12,7 @@ export default function Home() {
     <>
       <SmoothScroll />
       <Navbar />
-      <main className="bg-[#f4f2ee] text-[#0a0a0a] overflow-x-clip">
+      <main className="bg-[var(--bg)] text-[#0a0a0a] overflow-x-clip">
         <Hero />
         <AboutSection />
         <SkillsSection />

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { EDUCATION, EXPERIENCE } from "@/lib/data";
+import { CERTIFICATIONS, EDUCATION, EXPERIENCE } from "@/lib/data";
 
 type TimelineEntry =
   | {
@@ -13,7 +13,7 @@ type TimelineEntry =
       tech: string[];
     }
   | {
-      kind: "Education";
+      kind: "Education" | "Certification";
       year: string;
       title: string;
       place: string;
@@ -43,7 +43,15 @@ export default function ExperienceSection() {
       detail: item.detail,
     }));
 
-    return [...expItems, ...eduItems];
+    const certItems: TimelineEntry[] = CERTIFICATIONS.map((item) => ({
+      kind: "Certification",
+      year: item.date,
+      title: item.title,
+      place: item.issuer,
+      detail: `Issued ${item.date}`,
+    }));
+
+    return [...expItems, ...eduItems, ...certItems];
   }, []);
 
   useEffect(() => {
@@ -128,7 +136,7 @@ export default function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="bg-[#f4f2ee] py-20 sm:py-28 px-4 sm:px-8 border-b border-neutral-200"
+      className="bg-[var(--bg)] py-20 sm:py-28 px-4 sm:px-8 border-b border-neutral-300/60"
     >
       <div className="max-w-6xl mx-auto">
         <div className="mb-12 sm:mb-16">

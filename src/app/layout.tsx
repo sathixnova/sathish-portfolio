@@ -52,6 +52,11 @@ const jetbrainsMono = localFont({
 export const metadata: Metadata = {
   title: `${PROFILE.name} — ${PROFILE.role}`,
   description: PROFILE.resumeSummary,
+  openGraph: {
+    title: `${PROFILE.name} — ${PROFILE.role}`,
+    description: PROFILE.heroIntro,
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -64,7 +69,7 @@ export default function RootLayout({
       lang="en"
       className={`${interTight.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="bg-[#f4f2ee] text-[#0a0a0a] antialiased selection:bg-[#0a0a0a] selection:text-white">
+      <body className="bg-[var(--bg)] text-[#0a0a0a] antialiased selection:bg-[#0a0a0a] selection:text-white">
         {children}
       </body>
     </html>

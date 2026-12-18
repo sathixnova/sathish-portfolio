@@ -15,10 +15,10 @@ export default function AboutSection() {
   const cgpaPart =
     primaryEducation?.detail.split("|")[1]?.trim() ?? primaryEducation?.detail;
 
-  // Split dense summary into scannable editorial paragraphs without altering data.ts
+  // Split summary into scannable editorial paragraphs
   const summarySentences = PROFILE.resumeSummary.split(". ");
-  const summaryLead = summarySentences.slice(0, 2).join(". ") + ".";
-  const summaryDetail = summarySentences.slice(2).join(". ");
+  const summaryLead = summarySentences.slice(0, 1).join(". ") + ".";
+  const summaryDetail = summarySentences.slice(1).join(". ");
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
@@ -74,7 +74,6 @@ export default function AboutSection() {
       const deltaX = e.clientX - lastPointerX;
       lastPointerX = e.clientX;
 
-      // Impart gentle damped angular impulse from horizontal pointer motion
       const impulse = Math.max(-2.2, Math.min(2.2, deltaX * 0.065));
       velocity = Math.max(-5, Math.min(5, velocity + impulse));
       startTick();
@@ -102,7 +101,7 @@ export default function AboutSection() {
     <section
       ref={sectionRef}
       id="about"
-      className="bg-[#f4f2ee] py-20 sm:py-28 px-4 sm:px-8 border-b border-neutral-200"
+      className="bg-[var(--bg)] py-20 sm:py-28 px-4 sm:px-8 border-b border-neutral-300/60"
     >
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
         {/* Left editorial bio column */}
@@ -112,9 +111,9 @@ export default function AboutSection() {
           </div>
 
           <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#0a0a0a] leading-[1.1] max-w-lg">
-            Engineering clean interfaces &amp;{" "}
+            Engineering clean interfaces,{" "}
             <span className="font-serif italic font-normal block sm:inline">
-              reliable backends.
+              reliable backends &amp; Android apps.
             </span>
           </h2>
 
@@ -123,6 +122,18 @@ export default function AboutSection() {
             {summaryDetail && (
               <p className="text-neutral-600">{summaryDetail}</p>
             )}
+          </div>
+
+          {/* Core focus highlights */}
+          <div className="flex flex-wrap gap-2 max-w-xl">
+            {PROFILE.highlights.map((item) => (
+              <span
+                key={item}
+                className="rounded-full border border-neutral-300/90 bg-white/80 px-3 py-1 font-mono text-[11px] text-[#0a0a0a]"
+              >
+                {item}
+              </span>
+            ))}
           </div>
 
           <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5 pt-5 border-t border-neutral-300/80 max-w-xl">
@@ -144,10 +155,10 @@ export default function AboutSection() {
             </div>
             <div>
               <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-500">
-                Recent Role
+                Internship
               </dt>
               <dd className="mt-1 text-sm sm:text-[15px] font-medium text-[#0a0a0a]">
-                {primaryExperience?.title}
+                {primaryExperience?.title} · Mocero Health
               </dd>
             </div>
             <div>
@@ -250,7 +261,7 @@ export default function AboutSection() {
                   </div>
 
                   {/* Portrait photo */}
-                  <div className="mt-3 relative w-full aspect-[4/4.2] rounded-xl overflow-hidden border border-neutral-200 bg-[#f4f2ee]">
+                  <div className="mt-3 relative w-full aspect-[4/4.2] rounded-xl overflow-hidden border border-neutral-200 bg-[var(--bg)]">
                     <Image
                       src="/portrait.png"
                       alt={PROFILE.name}
@@ -258,6 +269,7 @@ export default function AboutSection() {
                       quality={95}
                       sizes="(max-width: 640px) 640px, 800px"
                       className="object-cover object-top scale-[1.85] origin-[50%_6%]"
+                      style={{ filter: "sepia(0.1) saturate(0.95) brightness(1.01)" }}
                       priority
                     />
                   </div>
@@ -267,8 +279,8 @@ export default function AboutSection() {
                     <div className="text-xl font-semibold tracking-tight text-[#0a0a0a]">
                       {PROFILE.name}
                     </div>
-                    <div className="font-serif italic text-base text-neutral-600">
-                      {PROFILE.role}
+                    <div className="font-serif italic text-sm text-neutral-600">
+                      Junior Software Engineer
                     </div>
                   </div>
 
@@ -324,10 +336,10 @@ export default function AboutSection() {
                   <div className="my-auto space-y-4">
                     <div>
                       <div className="font-mono text-[10px] uppercase tracking-[0.15em] text-neutral-400">
-                        What I am
+                        Stack
                       </div>
                       <div className="mt-1 text-base font-semibold tracking-tight text-[#0a0a0a]">
-                        Vue.js + ASP.NET Core + SQL
+                        Vue 3 · ASP.NET Core · Kotlin
                       </div>
                     </div>
 
